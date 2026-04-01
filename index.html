@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jiaxuan Yang | Homepage</title>
+  <meta name="description" content="Personal homepage of Jiaxuan Yang, M.S. student at East China University of Science and Technology." />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --accent: #1d4ed8;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      --radius: 22px;
+      --sidebar: 300px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: var(--sidebar) minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 32px 24px;
+      border-right: 1px solid var(--line);
+      background: linear-gradient(180deg, #eef4ff 0%, #f8fbff 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #1d4ed8, #60a5fa);
+      color: #fff;
+      font-size: 30px;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+
+    .name {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.15;
+    }
+
+    .role {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .panel {
+      background: rgba(255,255,255,0.8);
+      border: 1px solid rgba(255,255,255,0.8);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid #dbeafe;
+    }
+
+    .nav {
+      display: grid;
+      gap: 6px;
+    }
+
+    .nav a {
+      padding: 8px 10px;
+      border-radius: 10px;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    .nav a:hover {
+      background: rgba(255,255,255,0.9);
+      text-decoration: none;
+    }
+
+    .main {
+      padding: 34px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      border-radius: 28px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .hero h2 {
+      margin: 0 0 12px;
+      font-size: 36px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 860px;
+      color: rgba(255,255,255,0.88);
+      font-size: 17px;
+    }
+
+    .hero-actions {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .button.secondary {
+      background: #fff;
+      color: #0f172a;
+      border-color: #fff;
+    }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .section h3 {
+      margin: 0 0 14px;
+      font-size: 25px;
+    }
+
+    .section p, .section li {
+      color: #334155;
+      font-size: 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fbfdff;
+      padding: 18px;
+    }
+
+    .card h4 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .simple-list {
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    .simple-list li { margin-bottom: 10px; }
+
+    .muted {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      padding: 8px 0 26px;
+    }
+
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+      .main { padding: 20px; }
+    }
+
+    @media (max-width: 700px) {
+      .main { padding: 14px; }
+      .hero, .section { padding: 22px; border-radius: 20px; }
+      .hero h2 { font-size: 28px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="avatar">JY</div>
+
+      <div>
+        <h1 class="name">Jiaxuan Yang</h1>
+        <p class="role">M.S. Student · East China University of Science and Technology</p>
+      </div>
+
+      <div class="panel">
+        <p class="role" style="margin: 0; color: #334155;">
+          2025–2028<br />
+          Advisor: Xue Dong
+        </p>
+        <div class="tag-list">
+          <span class="tag">Multimodal Learning</span>
+          <span class="tag">Multimodal Sentiment Analysis</span>
+          <span class="tag">Machine Learning</span>
+        </div>
+      </div>
+
+      <nav class="panel nav">
+        <a href="#about">About</a>
+        <a href="#research">Research Interests</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="panel">
+        <strong>Contact</strong>
+        <p class="role" style="margin-top: 10px;">
+          <a href="mailto:y40250893@mail.ecust.edu.cn">y40250893@mail.ecust.edu.cn</a>
+        </p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="hero">
+        <h2>Academic Homepage</h2>
+        <p>
+          I am a master's student at East China University of Science and Technology. My research interests include
+          multimodal learning, multimodal sentiment analysis, and machine learning. I am also familiar with Python
+          programming and deep learning frameworks such as PyTorch.
+        </p>
+        <div class="hero-actions">
+          <a class="button secondary" href="#research">Research Interests</a>
+          <a class="button" href="#contact">Email</a>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <h3>About</h3>
+        <p>
+          I am <strong>Jiaxuan Yang</strong>, an M.S. student at <strong>East China University of Science and Technology</strong>
+          from <strong>2025 to 2028</strong>, supervised by <strong>Xue Dong</strong>.
+        </p>
+        <p>
+          This homepage is a simple personal academic page. It briefly introduces my current research interests and
+          technical background.
+        </p>
+      </section>
+
+      <section class="section" id="research">
+        <h3>Research Interests</h3>
+        <div class="tag-list">
+          <span class="tag">Multimodal Learning</span>
+          <span class="tag">Multimodal Sentiment Analysis</span>
+          <span class="tag">Machine Learning</span>
+        </div>
+      </section>
+
+      <section class="section" id="skills">
+        <h3>Skills</h3>
+        <div class="grid">
+          <div class="card">
+            <h4>Programming</h4>
+            <ul class="simple-list">
+              <li>Python</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Frameworks</h4>
+            <ul class="simple-list">
+              <li>PyTorch</li>
+            </ul>
+          </div>
+        </div>
+        <p class="muted" style="margin-top: 14px;">
+          You can add more tools or links later if needed.
+        </p>
+      </section>
+
+      <section class="section" id="contact">
+        <h3>Contact</h3>
+        <p>
+          Email: <a href="mailto:y40250893@mail.ecust.edu.cn">y40250893@mail.ecust.edu.cn</a>
+        </p>
+      </section>
+
+      <footer>
+        © 2026 Jiaxuan Yang. Built with a single-file GitHub Pages homepage.
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
